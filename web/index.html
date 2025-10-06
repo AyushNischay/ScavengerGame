@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scavenger Hunt</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Title Screen -->
+    <section id="title-screen" class="screen active">
+      <div class="title-wrapper">
+        <h1>🗺️ Scavenger Hunt</h1>
+        <p class="tagline">Uncover the clues. Beat the clock. Claim the treasure.</p>
+        <div class="button-group">
+          <button id="btn-start" class="primary">Start Game</button>
+          <button id="btn-rules" class="secondary">Rules</button>
+          <button id="btn-exit" class="danger">Exit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen hidden">
+      <header class="hud">
+        <div class="hud-item"><span class="label">Score:</span> <span id="hud-score">0</span></div>
+        <div class="hud-item"><span class="label">Clue:</span> <span id="hud-clue-index">1</span>/<span id="hud-clue-total">?</span></div>
+        <div class="hud-item"><span class="label">Time:</span> <span id="hud-timer">05:00</span></div>
+        <div class="hud-item"><button id="btn-show-rules" class="tiny">Rules</button></div>
+      </header>
+
+      <main class="game-layout">
+        <div class="clue-panel">
+          <h2 class="panel-title">Current Clue</h2>
+          <div id="clue-text" class="clue-text">Press Start to begin...</div>
+          <form id="answer-form" autocomplete="off">
+            <input id="answer-input" type="text" placeholder="Type your answer" maxlength="64" />
+            <button type="submit" class="primary">Submit</button>
+            <button type="button" id="btn-hint" class="secondary">Hint</button>
+          </form>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+        </div>
+
+          <aside class="scoreboard">
+            <h3>Stats</h3>
+            <div class="stats">
+              <p><strong>Hints Used:</strong> <span id="stat-hints">0</span></p>
+              <p><strong>Wrong Attempts:</strong> <span id="stat-wrongs">0</span></p>
+            </div>
+          </aside>
+      </main>
+
+      <footer class="footer-bar">
+        <button id="btn-exit-game" class="danger outline">Exit to Title</button>
+      </footer>
+    </section>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal">
+        <h2 id="modal-title">Game Rules</h2>
+        <div id="modal-body" class="modal-body">
+          <p>Solve each clue to advance to the next location. Correct answers grant points. Wrong answers deduct points. You can request hints at a score penalty. Finish all clues before the timer reaches zero to win.</p>
+          <ul class="rules-list">
+            <li>Correct answer: +Base Points</li>
+            <li>Wrong answer: -10 points</li>
+            <li>Hint tiers cost increasing points</li>
+            <li>Game ends: all clues solved or time expires</li>
+          </ul>
+        </div>
+        <div class="modal-actions">
+          <button id="modal-close" class="primary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win / Lose Banner -->
+    <div id="endgame-banner" class="endgame-banner hidden" aria-live="assertive">
+      <div class="banner-content">
+        <h2 id="endgame-title">You Win!</h2>
+        <p id="endgame-summary">All clues solved in time!</p>
+        <div class="banner-actions">
+            <button id="btn-restart" class="primary">Play Again</button>
+            <button id="btn-return-title" class="secondary">Title Screen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
