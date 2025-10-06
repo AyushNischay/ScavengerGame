@@ -129,3 +129,4 @@ For large-scale refactors (branching maps, inventory, events), see `DESIGN.md` &
 
 ## License
 (Choose a license if releasing publicly, e.g., MIT.)
+"# ScavengerGame" 
